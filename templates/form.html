@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ 'Редагування завдання' if item else 'Нове завдання' }}</h2>
+<form method="post">
+  <label>Назва <input name="title" required value="{{ item.title if item else '' }}"></label>
+  <label>Опис <textarea name="description">{{ item.description if item else '' }}</textarea></label>
+  <label>Статус
+    <select name="status">
+      {% for key, name in statuses.items() %}
+      <option value="{{ key }}" {% if item and item.status == key %}selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Пріоритет
+    <select name="priority">
+      {% for key, name in priorities.items() %}
+      <option value="{{ key }}" {% if (item and item.priority == key) or (not item and key == 'normal') %}selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Зберегти</button>
+  <a href="{{ url_for('index') }}">Скасувати</a>
+</form>
+{% endblock %}

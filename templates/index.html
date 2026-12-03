@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<p><a class="btn" href="{{ url_for('add') }}">Додати завдання</a></p>
+{% if items %}
+<table>
+  <tr><th>ID</th><th>Назва</th><th>Опис</th><th>Статус</th><th>Пріоритет</th><th>Створено</th><th></th></tr>
+  {% for item in items %}
+  <tr>
+    <td>{{ item.id }}</td>
+    <td>{{ item.title }}</td>
+    <td>{{ item.description }}</td>
+    <td>{{ statuses[item.status] }}</td>
+    <td>{{ priorities[item.priority] }}</td>
+    <td>{{ item.created_at }}</td>
+    <td>
+      <a href="{{ url_for('edit', item_id=item.id) }}">Редагувати</a>
+      <form method="post" action="{{ url_for('delete', item_id=item.id) }}"
+            onsubmit="return confirm('Видалити запис?')">
+        <button type="submit">Видалити</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Список порожній.</p>
+{% endif %}
+{% endblock %}
